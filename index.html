@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT Kahayan Elektrikal Persada | Solusi Kelistrikan Terpercaya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Mengganti CDN ke jsdelivr yang lebih stabil untuk mencegah ReferenceError -->
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6', // Teal as primary
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                            dark: '#0f172a', // Slate 900 for text/backgrounds
+                            accent: '#f59e0b', // Amber 500 for CTA/Energy
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom utilities */
+        .circuit-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M54.627 0l.83.83v15.828L60 21.18v23.64l-5.373 5.373v10.627h-2.12v-9.747L47.132 45.7l-5.372 5.373v8.927h-2.12v-8.048l-5.373-5.373L28.894 60h-2.12l5.373-5.373v-8.927L26.774 40.328l-5.373 5.373v14.3h-2.12v-13.422l-5.373-5.373L8.536 60H6.416l5.373-5.373v-9.748L6.416 39.507 1.043 44.88v15.12H-1.077v-14.24l5.373-5.373 5.373 5.373v9.747l5.373-5.372L20.416 45.7l5.373-5.373V31.4l5.373-5.373V15.4L36.536 10.027V0h2.12v9.148L44.028 14.52l5.373-5.373V0h2.12v8.268l5.373 5.373V0h-2.267zM36.536 12.148v13.42l-5.373 5.373V45.7l-5.373 5.373v8.048l5.373-5.373v-8.927l5.373-5.373L41.91 34.075V20.655l-5.373-5.373zm-10.746 4.24v9.748l-5.373 5.372-5.373-5.372v-9.748l5.373-5.373 5.373 5.373zM10.66 40.328l-5.373 5.373v8.927l5.373-5.373v-8.927zm21.492-26.055L26.78 8.9l-5.373 5.373-5.373-5.373V0h2.12v8.048l3.253 3.253 3.253-3.253V0h2.12v8.928l5.373 5.373v8.927l-5.373 5.373V45.7l-5.373 5.373v8.927l-5.373-5.373v-9.748l5.373-5.373 5.373 5.373v8.048l5.373-5.373V31.4l-5.373-5.373v-11.754z' fill='%2314b8a6' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .hero-pattern {
+            background-color: #0f172a;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #14b8a6, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="font-sans text-brand-dark bg-slate-50 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Background Pattern Elektrik -->
+    <div class="fixed inset-0 circuit-pattern z-[-1] pointer-events-none opacity-40"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Logo - BAGIAN DIREVISI -->
+                <!-- Typo kelebihan tanda kurung ("<<div") sudah diperbaiki. -->
+                <!-- Untuk mengubah logo, ganti nama file "gambarasset/Logonew.webp" pada atribut src di bawah -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="scrollToSection('home')">
+                    <img id="logo-perusahaan" src="gambarasset/Logonew.webp" alt="Logo Kahayan" class="h-10 w-auto object-contain">
+                    
+                    <div class="flex flex-col justify-center mt-1 hidden sm:flex">
+                        <span class="font-extrabold text-2xl tracking-tight text-slate-900 leading-none mb-1">KAHAYAN</span>
+                        <span class="text-[11px] font-bold text-brand-500 tracking-widest leading-none">ELEKTRIKAL PERSADA</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <button onclick="scrollToSection('home')" class="text-slate-600 hover:text-brand-600 font-medium transition-colors">Beranda</button>
+                    <button onclick="scrollToSection('about')" class="text-slate-600 hover:text-brand-600 font-medium transition-colors">Tentang Kami</button>
+                    <button onclick="scrollToSection('services')" class="text-slate-600 hover:text-brand-600 font-medium transition-colors">Layanan</button>
+                    <button onclick="scrollToSection('sectors')" class="text-slate-600 hover:text-brand-600 font-medium transition-colors">Sektor Proyek</button>
+                    <button onclick="scrollToSection('contact')" class="bg-brand-accent hover:bg-amber-600 text-white px-6 py-2.5 rounded-full font-semibold transition-all shadow-md hover:shadow-lg flex items-center gap-2">
+                        Minta Penawaran
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-brand-600 focus:outline-none p-2">
+                        <i data-feather="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <button onclick="scrollToSection('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 text-slate-600 hover:bg-slate-50 hover:text-brand-600 font-medium rounded-md">Beranda</button>
+                <button onclick="scrollToSection('about'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 text-slate-600 hover:bg-slate-50 hover:text-brand-600 font-medium rounded-md">Tentang Kami</button>
+                <button onclick="scrollToSection('services'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 text-slate-600 hover:bg-slate-50 hover:text-brand-600 font-medium rounded-md">Layanan</button>
+                <button onclick="scrollToSection('sectors'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 text-slate-600 hover:bg-slate-50 hover:text-brand-600 font-medium rounded-md">Sektor Proyek</button>
+                <button onclick="scrollToSection('contact'); toggleMobileMenu()" class="block w-full text-center mt-4 bg-brand-accent text-white px-3 py-3 rounded-md font-semibold">Minta Penawaran</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden hero-pattern flex items-center min-h-[90vh]">
+        <!-- Background Overlay for better text readability -->
+        <div class="absolute inset-0 bg-slate-900/80 z-0"></div>
+        <!-- Decorative abstract shape -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-brand-500/20 blur-3xl z-0"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-blue-500/20 blur-3xl z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm mb-6">
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+                        </span>
+                        <span class="text-sm font-medium text-brand-100 tracking-wide uppercase">Mitra Resmi Terpercaya</span>
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
+                        Energi Tanpa Henti untuk <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-blue-400">Bisnis yang Terus Tumbuh</span>
+                    </h1>
+                    
+                    <p class="text-lg md:text-xl text-slate-300 mb-8 leading-relaxed font-light">
+                        Solusi kelistrikan komprehensif, aman, dan berstandar nasional untuk industri, komersial, dan infrastruktur. Dipercaya oleh PLN.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="scrollToSection('contact')" class="bg-brand-accent hover:bg-amber-500 text-slate-900 px-8 py-4 rounded-xl font-bold text-lg transition-all transform hover:-translate-y-1 shadow-[0_10px_20px_rgba(245,158,11,0.3)] flex items-center justify-center gap-2">
+                            Konsultasi Proyek Anda
+                            <i data-feather="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="scrollToSection('services')" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all backdrop-blur-sm flex items-center justify-center gap-2">
+                            Pelajari Layanan Kami
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hidden lg:block relative">
+                    <!-- Dashboard/Panel Mockup -->
+                    <div class="bg-slate-800 rounded-2xl border border-slate-700 shadow-2xl p-2 relative z-10 transform -rotate-2 hover:rotate-0 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        </div>
+                        <img src="gambarasset/Gambar2.webp" alt="Teknisi Kelistrikan" class="rounded-xl mt-8 object-cover h-96 w-full opacity-90">
+                        
+                        <!-- Floating badge -->
+                        <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
+                                <i data-feather="shield" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-500 font-medium">Safety Standard</p>
+                                <p class="text-slate-900 font-bold">100% Compliant</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Banner -->
+    <div class="bg-white border-b border-slate-200 py-8 relative z-20 -mt-10 mx-4 sm:mx-6 lg:mx-8 rounded-2xl shadow-sm">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="text-center text-sm font-semibold text-slate-500 uppercase tracking-widest mb-6">Telah Dipercaya Oleh</p>
+            <div class="flex justify-center items-center gap-8 md:gap-16 opacity-70 grayscale hover:grayscale-0 transition-all duration-300">
+                <!-- Using placeholder icons for logos -->
+                <div class="flex items-center gap-2">
+                    <i data-feather="zap" class="w-8 h-8 text-yellow-500"></i>
+                    <span class="font-bold text-xl text-slate-800">PLN (Persero)</span>
+                </div>
+                <div class="hidden sm:flex items-center gap-2">
+                    <i data-feather="award" class="w-8 h-8 text-blue-600"></i>
+                    <span class="font-bold text-xl text-slate-800">ISO 45001</span>
+                </div>
+                <div class="hidden md:flex items-center gap-2">
+                    <i data-feather="check-circle" class="w-8 h-8 text-green-600"></i>
+                    <span class="font-bold text-xl text-slate-800">SNI Standard</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Choose Us -->
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand-600 font-semibold tracking-wide uppercase text-sm mb-3">Keunggulan Kami</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Mengapa Memilih PT Kahayan Elektrikal Persada?</h3>
+                <p class="text-lg text-slate-600">
+                    Kami memastikan infrastruktur kelistrikan Anda beroperasi dengan performa maksimal dan tingkat keamanan tertinggi.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 hover:shadow-xl hover:border-brand-200 transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-brand-50 text-brand-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-500 group-hover:text-white transition-colors">
+                        <i data-feather="link" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Mitra Resmi Terpercaya</h4>
+                    <p class="text-slate-600 leading-relaxed">
+                        Kami beroperasi dengan standar yang diakui dan dipercaya penuh oleh Perusahaan Listrik Negara, memastikan proses legal dan teknis berjalan lancar.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 hover:shadow-xl hover:border-brand-200 transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-amber-500 group-hover:text-white transition-colors">
+                        <i data-feather="users" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Teknisi Tersertifikasi</h4>
+                    <p class="text-slate-600 leading-relaxed">
+                        Tim kami terdiri dari tenaga ahli berpengalaman yang mengutamakan <em class="font-semibold">Safety First</em> dalam setiap pengerjaan instalasi dan perbaikan.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 hover:shadow-xl hover:border-brand-200 transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i data-feather="check-circle" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Kualitas Bergaransi</h4>
+                    <p class="text-slate-600 leading-relaxed">
+                        Mulai dari pengadaan material hingga instalasi, kami memberikan jaminan keandalan jangka panjang untuk investasi infrastruktur Anda.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Content -->
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 mb-6">
+                        <span class="text-sm font-semibold text-brand-600 tracking-wide uppercase">Tentang Perusahaan</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6 leading-tight">
+                        Membangun Fondasi Energi yang Kuat untuk <span class="text-brand-600">Kalimantan Tengah</span>
+                    </h2>
+                    <div class="prose prose-lg text-slate-600 mb-8">
+                        <p class="mb-4">
+                            Berpusat di Palangka Raya, <strong>PT Kahayan Elektrikal Persada</strong> hadir sebagai jawaban atas tingginya kebutuhan infrastruktur kelistrikan yang aman, andal, dan berstandar tinggi.
+                        </p>
+                        <p>
+                            Sebagai mitra resmi terpercaya, kami mendedikasikan keahlian kami untuk menyediakan solusi kelistrikan terintegrasi—mulai dari pengadaan material berkualitas, instalasi presisi, hingga pemeliharaan berkelanjutan. Kami percaya bahwa kelistrikan yang andal adalah urat nadi dari setiap pertumbuhan bisnis dan pembangunan daerah.
+                        </p>
+                    </div>
+
+                    <!-- Visi Misi Accordion/Cards -->
+                    <div class="space-y-4">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 border-l-4 border-l-brand-500">
+                            <h4 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                                <i data-feather="eye" class="text-brand-500"></i> Visi
+                            </h4>
+                            <p class="text-slate-600">
+                                Menjadi perusahaan penyedia jasa dan material kelistrikan terdepan dan terpercaya di Kalimantan Tengah, yang diakui atas standar keselamatan, kualitas kerja, dan kepuasan pelanggan.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 border-l-4 border-l-amber-500">
+                            <h4 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                                <i data-feather="target" class="text-amber-500"></i> Misi
+                            </h4>
+                            <ul class="space-y-3 text-slate-600">
+                                <li class="flex items-start gap-3">
+                                    <i data-feather="check" class="w-5 h-5 text-brand-500 mt-0.5 flex-shrink-0"></i>
+                                    <span>Menyediakan solusi kelistrikan yang inovatif, efisien, dan tepat guna bagi seluruh mitra bisnis.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-feather="check" class="w-5 h-5 text-brand-500 mt-0.5 flex-shrink-0"></i>
+                                    <span>Mengutamakan Keselamatan dan Kesehatan Kerja (K3) tanpa kompromi.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-feather="check" class="w-5 h-5 text-brand-500 mt-0.5 flex-shrink-0"></i>
+                                    <span>Membangun kemitraan strategis dengan pemasok, pelanggan, dan instansi (PLN).</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-feather="check" class="w-5 h-5 text-brand-500 mt-0.5 flex-shrink-0"></i>
+                                    <span>Terus mengembangkan kompetensi SDM agar adaptif terhadap teknologi modern.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Gallery -->
+                <div class="relative">
+                    <div class="absolute inset-0 bg-brand-100 rounded-3xl transform translate-x-4 translate-y-4 -z-10"></div>
+                    <img src="gambarasset/Lokas1.webp" alt="Profil Perusahaan" class="rounded-3xl shadow-xl w-full object-cover h-[600px]">
+                    
+                    <!-- Floating stats -->
+                    <div class="absolute bottom-8 left-8 right-8 bg-white/90 backdrop-blur-md rounded-2xl p-6 shadow-lg border border-white/50 flex justify-around items-center">
+                        <div class="text-center">
+                            <div class="text-3xl font-extrabold text-brand-600">10+</div>
+                            <div class="text-xs font-semibold text-slate-500 uppercase mt-1">Tahun Pengalaman</div>
+                        </div>
+                        <div class="w-px h-12 bg-slate-200"></div>
+                        <div class="text-center">
+                            <div class="text-3xl font-extrabold text-brand-600">150+</div>
+                            <div class="text-xs font-semibold text-slate-500 uppercase mt-1">Proyek Selesai</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-slate-900 text-white relative">
+        <!-- Decorative bg -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-10 pointer-events-none">
+            <svg class="absolute w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0,0 L100,0 L100,100 L0,100 Z" fill="url(#grid-pattern)"></path>
+                <defs>
+                    <pattern id="grid-pattern" width="10" height="10" patternUnits="userSpaceOnUse">
+                        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width="0.5"></path>
+                    </pattern>
+                </defs>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand-400 font-semibold tracking-wide uppercase text-sm mb-3">Layanan Kami</h2>
+                <h3 class="text-3xl md:text-4xl font-bold mb-6">Solusi Kelistrikan End-to-End untuk Proyek Anda</h3>
+                <p class="text-lg text-slate-400">
+                    Kami mengelola kompleksitas sistem kelistrikan agar Anda dapat fokus pada bisnis utama Anda. Berikut adalah keahlian utama kami.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-brand-500 transition-colors group">
+                    <div class="w-12 h-12 bg-slate-700 text-brand-400 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-500 group-hover:text-white transition-colors">
+                        <i data-feather="box"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Jasa Pengadaan Alat Listrik</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Menyediakan material elektrikal spesifikasi industri: kabel TR/TM, trafo, panel distribusi (LVMDP/SDP), dll. Produk orisinal berstandar SNI/SPLN.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-brand-500 transition-colors group">
+                    <div class="w-12 h-12 bg-slate-700 text-brand-400 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-500 group-hover:text-white transition-colors">
+                        <i data-feather="tool"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Jasa Instalasi Kelistrikan</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Perancangan & pemasangan menyeluruh untuk komersial/industri oleh teknisi bersertifikat. Mematuhi PUIL untuk mencegah risiko korsleting.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-brand-500 transition-colors group">
+                    <div class="w-12 h-12 bg-slate-700 text-brand-400 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-500 group-hover:text-white transition-colors">
+                        <i data-feather="cpu"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Jasa Terminasi Trafo</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Keahlian khusus penyambungan kabel pada transformator. Koneksi TM/TR dengan standar isolasi terbaik untuk keandalan distribusi daya.
+                    </p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-brand-500 transition-colors group lg:col-span-1 md:col-span-2">
+                    <div class="w-12 h-12 bg-slate-700 text-brand-400 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-500 group-hover:text-white transition-colors">
+                        <i data-feather="settings"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Pemasangan Material Elektrikal</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Eksekusi lapangan: pemasangan panel kontrol, penarikan kabel, grounding system, penangkal petir, & instalasi penerangan dengan rapi & aman.
+                    </p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-brand-500 transition-colors group lg:col-span-2 md:col-span-2">
+                    <div class="flex flex-col md:flex-row gap-6 items-start md:items-center h-full">
+                        <div class="flex-shrink-0 w-16 h-16 bg-slate-700 text-brand-400 rounded-lg flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition-colors">
+                            <i data-feather="activity" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Perawatan & Perbaikan Jaringan (Maintenance)</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Mencegah lebih baik daripada memperbaiki. Layanan inspeksi rutin, <em>preventive maintenance</em>, & perbaikan cepat (<em>troubleshooting</em>) untuk meminimalisir <em>downtime</em> operasional akibat gangguan jaringan listrik.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectors Section -->
+    <section id="sectors" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div class="max-w-2xl">
+                    <h2 class="text-brand-600 font-semibold tracking-wide uppercase text-sm mb-3">Sektor Proyek</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Mendukung Berbagai Sektor Strategis</h3>
+                    <p class="text-lg text-slate-600">
+                        Pasokan listrik yang stabil adalah kebutuhan absolut. Kami memahami bahwa setiap sektor memiliki standar dan tingkat kekritisan kelistrikan yang berbeda.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Sector Card 1 -->
+                <div class="group rounded-2xl overflow-hidden shadow-sm bg-white border border-slate-100 hover:shadow-xl transition-all duration-300">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-slate-900/20 group-hover:bg-transparent transition-all z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Industri" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <i data-feather="briefcase" class="text-brand-500 w-5 h-5"></i>
+                            <h4 class="text-xl font-bold text-slate-900">Industri & Pabrik</h4>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            <strong class="text-slate-800">Krusial:</strong> Mesin produksi butuh daya besar & stabil. Gangguan listrik = berhentinya produksi. Kami merancang distribusi daya <em>heavy-duty</em>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sector Card 2 -->
+                <div class="group rounded-2xl overflow-hidden shadow-sm bg-white border border-slate-100 hover:shadow-xl transition-all duration-300">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-slate-900/20 group-hover:bg-transparent transition-all z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Rumah Sakit" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <i data-feather="heart" class="text-red-500 w-5 h-5"></i>
+                            <h4 class="text-xl font-bold text-slate-900">Rumah Sakit</h4>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            <strong class="text-slate-800">Krusial:</strong> Menyangkut nyawa (<em>life support</em>). Kami sediakan instalasi backup tanpa jeda & grounding khusus alat medis.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sector Card 3 -->
+                <div class="group rounded-2xl overflow-hidden shadow-sm bg-white border border-slate-100 hover:shadow-xl transition-all duration-300">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-slate-900/20 group-hover:bg-transparent transition-all z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Apartemen" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <i data-feather="home" class="text-amber-500 w-5 h-5"></i>
+                            <h4 class="text-xl font-bold text-slate-900">Apartemen & Hotel</h4>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            <strong class="text-slate-800">Krusial:</strong> Keamanan & kenyamanan prioritas. Desain sistem komersial efisien, aman dari kebakaran, dukung fasilitas modern.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sector Card 4 -->
+                <div class="group rounded-2xl overflow-hidden shadow-sm bg-white border border-slate-100 hover:shadow-xl transition-all duration-300 md:col-span-2 lg:col-span-1">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-slate-900/20 group-hover:bg-transparent transition-all z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Perkantoran" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <i data-feather="monitor" class="text-blue-500 w-5 h-5"></i>
+                            <h4 class="text-xl font-bold text-slate-900">Gedung Perkantoran</h4>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            <strong class="text-slate-800">Krusial:</strong> Bergantung pada server & IT. Kami pastikan instalasi rapi, hemat energi, & kapasitas beban memadai untuk korporat.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sector Card 5 -->
+                <div class="group rounded-2xl overflow-hidden shadow-sm bg-white border border-slate-100 hover:shadow-xl transition-all duration-300 md:col-span-2 lg:col-span-2">
+                    <div class="flex flex-col md:flex-row h-full">
+                        <div class="h-48 md:h-auto md:w-2/5 overflow-hidden relative flex-shrink-0">
+                            <div class="absolute inset-0 bg-slate-900/20 group-hover:bg-transparent transition-all z-10"></div>
+                            <img src="gambarasset/Jembatanpemerintah.webp" alt="Pemerintah" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="p-6 md:p-8 flex flex-col justify-center">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i data-feather="shield" class="text-brand-600 w-6 h-6"></i>
+                                <h4 class="text-xl md:text-2xl font-bold text-slate-900">Proyek Pemerintah & Swasta</h4>
+                            </div>
+                            <p class="text-slate-600 leading-relaxed">
+                                <strong class="text-slate-800">Krusial:</strong> Membutuhkan standar teknis & regulasi ketat. Sebagai mitra resmi, kami memenuhi segala persyaratan administrasi dan kualitas yang ditetapkan untuk proyek berskala menengah hingga besar.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mid CTA -->
+    <section class="py-20 bg-brand-500 relative overflow-hidden">
+        <!-- Abstract circles -->
+        <div class="absolute top-1/2 left-0 transform -translate-y-1/2 -translate-x-1/2 w-64 h-64 border-8 border-brand-400 rounded-full opacity-50"></div>
+        <div class="absolute top-1/2 right-0 transform -translate-y-1/2 translate-x-1/3 w-96 h-96 border-8 border-brand-400 rounded-full opacity-50"></div>
+        
+        <div class="max-w-5xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Hadapi Tantangan Kelistrikan Bersama Ahlinya</h2>
+            <p class="text-xl text-brand-50 mb-10 max-w-2xl mx-auto">
+                Jangan kompromikan keselamatan dan produktivitas Anda. Hubungi kami hari ini untuk asesmen kebutuhan kelistrikan proyek Anda di Kalimantan Tengah dan sekitarnya.
+            </p>
+            <button onclick="window.open('https://wa.me/6289529605601', '_blank')" class="bg-slate-900 hover:bg-slate-800 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all shadow-xl hover:-translate-y-1 inline-flex items-center gap-2">
+                Hubungi via WhatsApp <i data-feather="message-circle"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand-600 font-semibold tracking-wide uppercase text-sm mb-3">Hubungi Kami</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Mari Diskusikan Kebutuhan Infrastruktur Kelistrikan Anda</h3>
+                <p class="text-lg text-slate-600">
+                    Tim ahli PT Kahayan Elektrikal Persada siap memberikan konsultasi teknis dan penawaran terbaik untuk kesuksesan proyek Anda.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-12 bg-slate-50 rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+                <!-- Contact Info -->
+                <div class="lg:col-span-2 bg-slate-900 p-10 text-white relative overflow-hidden">
+                    <!-- Decor -->
+                    <div class="absolute bottom-0 right-0 w-48 h-48 bg-brand-500 rounded-tl-full opacity-20"></div>
+                    
+                    <h4 class="text-2xl font-bold mb-8 relative z-10">Informasi Kontak</h4>
+                    
+                    <div class="space-y-8 relative z-10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-feather="map-pin" class="text-brand-400"></i>
+                            </div>
+                            <div class="w-full">
+                                <h5 class="font-semibold text-brand-400 mb-1">Alamat Kantor Pusat</h5>
+                                <div class="text-slate-300 text-sm leading-relaxed w-full">
+                                    <p class="mb-3">
+                                        PT Kahayan Elektrikal Persada<br>
+                                        Jl. RTA Milono km 6,5<br>
+                                        Kota Palangka Raya,<br>
+                                        Kalimantan Tengah
+                                    </p>
+                                    <div class="w-full h-32 rounded-lg overflow-hidden border border-white/20 mt-2">
+                                        <iframe 
+                                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3986.812204648779!2d113.92138241475518!3d-2.2238473379963283!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dfcb30030ebba4f%3A0x82b957e84a229a43!2sJl.%20RTA%20Milono%20Km%206.5%2C%20Langkai%2C%20Pahandut%2C%20Kota%20Palangka%20Raya%2C%20Kalimantan%20Tengah!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid" 
+                                            width="100%" 
+                                            height="100%" 
+                                            style="border:0;" 
+                                            allowfullscreen="" 
+                                            loading="lazy" 
+                                            referrerpolicy="no-referrer-when-downgrade">
+                                        </iframe>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-feather="phone" class="text-brand-400"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold text-brand-400 mb-1">Telepon/WhatsApp</h5>
+                                <p class="text-slate-300 text-sm">+62 895-2960-5601</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-feather="mail" class="text-brand-400"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold text-brand-400 mb-1">Email</h5>
+                                <p class="text-slate-300 text-sm">info@kahayanelektrikal.co.id</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-feather="clock" class="text-brand-400"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold text-brand-400 mb-1">Jam Operasional</h5>
+                                <p class="text-slate-300 text-sm">Senin - Jumat, 08.00 - 17.00 WIB<br>Sabtu & Minggu: Libur</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-3 p-10">
+                    <form onsubmit="handleFormSubmit(event)" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-slate-700 mb-2">Nama Lengkap</label>
+                                <input type="text" id="name" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all bg-white" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label for="company" class="block text-sm font-medium text-slate-700 mb-2">Nama Perusahaan</label>
+                                <input type="text" id="company" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all bg-white" placeholder="PT Maju Bersama">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-slate-700 mb-2">Email</label>
+                                <input type="email" id="email" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all bg-white" placeholder="john@example.com">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-slate-700 mb-2">Nomor Telepon</label>
+                                <input type="tel" id="phone" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all bg-white" placeholder="089529605601">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-slate-700 mb-2">Ceritakan Kebutuhan Proyek Anda (Bahan/Instalasi/Maintenance)</label>
+                            <textarea id="message" rows="4" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all bg-white resize-none" placeholder="Jelaskan secara singkat detail proyek atau kebutuhan material Anda..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 rounded-xl transition-colors flex justify-center items-center gap-2">
+                            <i data-feather="send" class="w-5 h-5"></i> Kirim Pesan
+                        </button>
+                        
+                        <!-- Success Message Area -->
+                        <div id="form-success" class="hidden mt-4 p-4 bg-green-50 text-green-700 rounded-lg border border-green-200 flex items-center gap-3">
+                            <i data-feather="check-circle"></i>
+                            <p>Terima kasih! Pesan Anda telah kami terima. Tim kami akan segera menghubungi Anda.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    
+                    <!-- Logo Footer - BAGIAN DIREVISI -->
+                    <div class="flex items-center gap-3 mb-6">
+                        <!-- 1. Bagian Logo Gambar (Diberi sedikit efek background putih transparan agar logo terlihat pada background footer yang hitam) -->
+                        <img id="logo-footer" src="gambarasset/Logonew.webp" alt="Logo Kahayan" class="h-10 w-auto object-contain bg-white/95 p-1 rounded-md">
+                        
+                        <!-- 2. Bagian Teks Nama Perusahaan -->
+                        <div class="flex flex-col justify-center mt-1">
+                            <span class="font-bold text-xl tracking-tight text-white block leading-none mb-1">KAHAYAN</span>
+                            <span class="text-[10px] font-semibold text-brand-500 tracking-wider block">ELEKTRIKAL PERSADA</span>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-400 text-sm leading-relaxed max-w-sm mb-6">
+                        Mitra resmi terpercaya yang menyediakan solusi kelistrikan handal, aman, dan berstandar nasional untuk wilayah Kalimantan Tengah dan sekitarnya.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-brand-500 hover:text-white transition-colors">
+                            <i data-feather="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="https://www.instagram.com/solusilokal.id" target="_blank" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-brand-500 hover:text-white transition-colors">
+                            <i data-feather="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-brand-500 hover:text-white transition-colors">
+                            <i data-feather="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Navigasi Cepat</h4>
+                    <ul class="space-y-3">
+                        <li><button onclick="scrollToSection('home')" class="text-slate-400 hover:text-brand-400 text-sm transition-colors">Beranda</button></li>
+                        <li><button onclick="scrollToSection('about')" class="text-slate-400 hover:text-brand-400 text-sm transition-colors">Tentang Kami</button></li>
+                        <li><button onclick="scrollToSection('services')" class="text-slate-400 hover:text-brand-400 text-sm transition-colors">Layanan Kami</button></li>
+                        <li><button onclick="scrollToSection('sectors')" class="text-slate-400 hover:text-brand-400 text-sm transition-colors">Sektor Proyek</button></li>
+                        <li><button onclick="scrollToSection('contact')" class="text-slate-400 hover:text-brand-400 text-sm transition-colors">Hubungi Kami</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Layanan</h4>
+                    <ul class="space-y-3">
+                        <li class="text-slate-400 text-sm">Pengadaan Material</li>
+                        <li class="text-slate-400 text-sm">Instalasi Kelistrikan</li>
+                        <li class="text-slate-400 text-sm">Terminasi Trafo</li>
+                        <li class="text-slate-400 text-sm">Maintenance Jaringan</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex flex-col gap-1">
+                    <p class="text-slate-500 text-sm">
+                        &copy; 2026 PT Kahayan Elektrikal Persada. All Rights Reserved.
+                    </p>
+                    <p class="text-slate-500 text-sm">
+                        Web Development by <a href="https://solusilokal.id" target="_blank" class="text-brand-500 hover:text-brand-400 font-semibold transition-colors">solusilokal.id</a>
+                    </p>
+                </div>
+                <div class="flex gap-6 text-sm text-slate-500">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Memastikan Feather Icons dimuat dengan aman
+        window.addEventListener('DOMContentLoaded', () => {
+            if (typeof feather !== 'undefined') {
+                feather.replace();
+            } else {
+                console.warn("Feather icons gagal dimuat dari CDN.");
+            }
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Smooth Scroll to Section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                // Adjust for navbar height
+                const navbarHeight = document.getElementById('navbar').offsetHeight;
+                const sectionTop = section.offsetTop - navbarHeight;
+                
+                window.scrollTo({
+                    top: sectionTop,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+        // Form Submission Handler (Mockup)
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const btn = event.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            
+            // Loading state
+            btn.innerHTML = '<i data-feather="loader" class="w-5 h-5 animate-spin"></i> Mengirim...';
+            // Validasi feather saat loading state
+            if (typeof feather !== 'undefined') {
+                feather.replace();
+            }
+            btn.disabled = true;
+
+            // Simulate API call
+            setTimeout(() => {
+                document.getElementById('form-success').classList.remove('hidden');
+                event.target.reset(); // clear form
+                
+                // Reset button
+                btn.innerHTML = originalText;
+                if (typeof feather !== 'undefined') {
+                    feather.replace();
+                }
+                btn.disabled = false;
+
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    document.getElementById('form-success').classList.add('hidden');
+                }, 5000);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
